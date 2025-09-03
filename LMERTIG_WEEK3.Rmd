@@ -1,0 +1,92 @@
+---
+title: "LMERTIG_Week3"
+output: html_document
+date: "2025-09-03"
+---
+
+#Lillian Mertig
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+# Installing Package(s)
+```{r}
+library(tidyverse)
+```
+
+# Step 3, Opening and Viewing Documents
+```{r}
+socialMediaAddiction<-read_csv("socialMediaAddiction.csv")
+glimpse(socialMediaAddiction)
+
+socialMediaAddiction
+
+```
+
+# Step 4, Creating Histograms
+```{r}
+
+#Histogram of Average daily use score
+
+socialMediaAddiction %>%
+  ggplot(mapping=aes(x=Avg_Daily_Usage_Hours))+
+  geom_histogram()
+
+#Histogram sleep
+socialMediaAddiction %>%
+  ggplot(mapping=aes(x=Sleep_Hours_Per_Night))+
+  geom_histogram()
+```
+# Step 5, Descriptions of Histograms
+Both are approximately normal distributions. For average daily use hours, this is likely due to the general societal expectation to spend some time on one's phone. The normal curve balances those with busy lives who don't or can't spend much time, and those who are addicted or work on their phone with the average amount that societal expectations concoct. 
+For sleep hours per night it is likely normal as people on average require and naturally sleep a certain amount, with some outliers on either end of people with inclinations or outliers other than the normal requirements. 
+
+# Step 6, Investigating a question
+Hypothesis: higher levels of social media usage may also get fewer hours of sleep
+I think a scatterplot/linear plot would best indicate whether or not these variables are related as they are both continuous - we would expect to see a negative relationship
+The X axis would be social media usage and the y axis would be hours of sleep. 
+
+# Step 6 continued (Step 7), Investigating Usage and Sleep
+```{r}
+#Creating scatter plot
+socialMediaAddiction %>%
+  ggplot(mapping=aes(x=Avg_Daily_Usage_Hours, y=Sleep_Hours_Per_Night))+
+  geom_point()+
+  geom_smooth(method="lm")
+
+```
+
+#Step 8
+This graph depicts a negative relationship between daily usage hours of social media and hours slept per night, meaning the more daily usage the individual was more likely to sleep fewer hours 
+
+#Step 9
+Hypothesis: specific social media apps are associated with longer use times
+Histogram is likely best as it would be most apt to view the categories versus a continuous variable. X axis is different apps, the y axis is use time.
+
+#Step 10, Social media apps and use times
+```{r}
+socialMediaAddiction %>%
+  ggplot(mapping=aes(x=Most_Used_Platform, y=Avg_Daily_Usage_Hours, color=Most_Used_Platform))+
+  geom_boxplot()
+```
+#Step 11
+There seems to be a relationship between what app it most used and the time spent on social media, as in some apps seem to correlate with higher average daily usage times.
+
+#Step 12 and 13
+Does the relationship between daily usage and most used platform vary by academic level?
+The best type of graph would be a boxplot that could depict the categorical variables the clearest across the x axis. The third variable would be in facets so one could compare the relationship between most used app and dailly usage across the different academic levels. 
+
+# Step 14
+```{r}
+#Creating Boxplot
+socialMediaAddiction %>%
+  ggplot(mapping=aes(x=Most_Used_Platform, y=Avg_Daily_Usage_Hours, color=Most_Used_Platform))+
+  geom_boxplot()+
+  facet_wrap(~Academic_Level)
+```
+With this graph, one can track what specific social media apps are correlated with different social media usage tendencies across academic levels, such as how academic levels differ in what app those who spend the most average daily time are using the most.  
+
+
+P.S. Please ignore the crazy x axis if it's also crazy for you, I dont know how to fix that yet :)
